@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TerTia — Culture de la Terfez · Wilaya de Tiaret</title>
+<meta name="description" content="TerTia est la première startup algérienne spécialisée dans la culture semi-contrôlée de la Terfez (truffe du désert) sur les hauts plateaux de Tiaret.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{
+  --green-900:#173404;--green-800:#27500A;--green-700:#3B6D11;
+  --green-600:#639922;--green-400:#97C459;--green-100:#EAF3DE;
+  --amber-700:#633806;--amber-600:#854F0B;--amber-400:#BA7517;
+  --amber-200:#FAC775;--amber-100:#FAEEDA;
+  --sand:#F5EED8;--cream:#FDFAF3;--soil:#2C1810;--bark:#5C3D2E;
+  --teal:#1D9E75;--teal-light:#E1F5EE;
+  --text:#1a1a1a;--text-muted:#5a5a5a;--text-light:#8a8a8a;
+  --border:#e5e0d5;--card-bg:#fff;
+  --shadow:0 2px 20px rgba(44,24,16,.08);
+  --shadow-lg:0 8px 40px rgba(44,24,16,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--cream);line-height:1.6;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.25;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(253,250,243,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-logo-icon{width:36px;height:36px;background:var(--green-700);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.nav-logo-icon svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;}
+.nav-brand{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--green-800);}
+.nav-tagline{font-size:11px;color:var(--text-muted);letter-spacing:.04em;}
+.nav-links{display:flex;gap:28px;align-items:center;}
+.nav-links a{font-size:14px;color:var(--text-muted);transition:color .2s;font-weight:500;}
+.nav-links a:hover{color:var(--green-700);}
+.nav-cta{background:var(--green-700);color:#fff!important;padding:8px 18px;border-radius:20px;font-size:13px!important;transition:background .2s!important;}
+.nav-cta:hover{background:var(--green-800)!important;}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:4px;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(160deg,#f5eed8 0%,#eaf3de 50%,#d5f5e3 100%);padding:80px 24px 40px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-100px;right:-100px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(99,153,34,.12) 0%,transparent 70%);pointer-events:none;}
+.hero::after{content:'';position:absolute;bottom:-80px;left:-80px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(186,117,23,.1) 0%,transparent 70%);pointer-events:none;}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--green-100);color:var(--green-800);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px;border:1px solid rgba(99,153,34,.3);}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green-600);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.hero h1{font-size:clamp(36px,5vw,58px);color:var(--green-900);margin-bottom:16px;line-height:1.15;}
+.hero h1 em{font-style:normal;color:var(--amber-400);}
+.hero-desc{font-size:17px;color:var(--text-muted);margin-bottom:32px;font-weight:300;line-height:1.7;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{background:var(--green-700);color:#fff;padding:13px 28px;border-radius:28px;font-size:15px;font-weight:600;border:none;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;}
+.btn-primary:hover{background:var(--green-800);transform:translateY(-1px);box-shadow:var(--shadow-lg);}
+.btn-outline{background:transparent;color:var(--green-700);padding:13px 28px;border-radius:28px;font-size:15px;font-weight:600;border:2px solid var(--green-400);cursor:pointer;transition:all .2s;}
+.btn-outline:hover{background:var(--green-100);}
+.hero-stats{display:flex;gap:32px;margin-top:40px;padding-top:32px;border-top:1px solid rgba(99,153,34,.2);}
+.hero-stat span{display:block;font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--green-800);}
+.hero-stat small{font-size:13px;color:var(--text-muted);}
+.hero-visual{position:relative;}
+.hero-card-main{background:var(--card-bg);border-radius:20px;padding:28px;box-shadow:var(--shadow-lg);border:1px solid var(--border);}
+.hero-card-main h3{font-size:15px;color:var(--text-muted);font-family:'DM Sans',serif;font-weight:500;margin-bottom:16px;}
+.progress-list{display:flex;flex-direction:column;gap:14px;}
+.progress-item label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;color:var(--text);}
+.progress-item label span{color:var(--green-700);font-weight:600;}
+.progress-bar-bg{height:8px;background:var(--green-100);border-radius:4px;overflow:hidden;}
+.progress-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--green-600),var(--teal));animation:fillBar 1.5s ease-out forwards;}
+@keyframes fillBar{from{width:0;}}
+.hero-card-float{position:absolute;bottom:-20px;right:-20px;background:var(--card-bg);border-radius:14px;padding:16px 20px;box-shadow:var(--shadow-lg);border:1px solid var(--border);min-width:180px;}
+.float-val{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--green-800);}
+.float-label{font-size:12px;color:var(--text-muted);}
+
+/* SECTIONS */
+section{padding:90px 24px;}
+.section-inner{max-width:1100px;margin:0 auto;}
+.section-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green-700);margin-bottom:12px;}
+.section-title{font-size:clamp(28px,4vw,42px);color:var(--soil);margin-bottom:16px;}
+.section-subtitle{font-size:16px;color:var(--text-muted);max-width:560px;line-height:1.7;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:56px;}
+.about-text p{font-size:16px;color:var(--text-muted);line-height:1.8;margin-bottom:16px;}
+.about-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;}
+.pill{background:var(--green-100);color:var(--green-800);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:500;border:1px solid rgba(99,153,34,.25);}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.feature-card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow);}
+.feature-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:20px;}
+.fi-green{background:var(--green-100);}
+.fi-amber{background:var(--amber-100);}
+.fi-teal{background:var(--teal-light);}
+.feature-card h4{font-size:14px;font-weight:600;margin-bottom:6px;font-family:'DM Sans',serif;}
+.feature-card p{font-size:13px;color:var(--text-muted);line-height:1.5;}
+
+/* REGION */
+.region-bg{background:var(--soil);}
+.region-bg .section-tag{color:var(--amber-200);}
+.region-bg .section-title{color:#fff;}
+.region-bg .section-subtitle{color:rgba(255,255,255,.6);}
+.region-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:48px;}
+.region-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px;transition:background .2s;}
+.region-card:hover{background:rgba(255,255,255,.12);}
+.rc-icon{font-size:28px;margin-bottom:14px;}
+.rc-val{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:#fff;margin-bottom:4px;}
+.rc-label{font-size:13px;color:rgba(255,255,255,.55);}
+.rc-desc{font-size:13px;color:rgba(255,255,255,.7);margin-top:10px;line-height:1.5;}
+
+/* FAISABILITE */
+.feasibility-tabs{display:flex;gap:8px;margin-top:40px;margin-bottom:32px;}
+.ftab{padding:10px 22px;border-radius:22px;border:1.5px solid var(--green-400);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--green-700);background:transparent;}
+.ftab.active{background:var(--green-700);color:#fff;border-color:var(--green-700);}
+.ftab-content{display:none;}.ftab-content.active{display:block;}
+.feas-grid{display:grid;grid-template-columns:1fr 2fr;gap:32px;align-items:start;}
+.feas-kpis{display:flex;flex-direction:column;gap:14px;}
+.feas-kpi{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:var(--shadow);}
+.feas-kpi .label{font-size:12px;color:var(--text-muted);margin-bottom:4px;}
+.feas-kpi .val{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;}
+.feas-kpi .val.pos{color:var(--green-700);}
+.feas-kpi .val.neg{color:#c0392b;}
+.feas-kpi .sub{font-size:11px;color:var(--text-light);margin-top:2px;}
+.chart-container{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:var(--shadow);}
+
+/* TECHNOLOGIE */
+.tech-bg{background:var(--green-100);}
+.tech-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:48px;position:relative;}
+.tech-steps::before{content:'';position:absolute;top:28px;left:14%;right:14%;height:2px;background:linear-gradient(90deg,var(--green-400),var(--teal));border-radius:1px;}
+.tech-step{text-align:center;padding:0 16px;}
+.ts-num{width:56px;height:56px;border-radius:50%;background:var(--green-700);color:#fff;font-family:'Playfair Display',serif;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;border:4px solid var(--green-100);box-shadow:0 0 0 2px var(--green-400);position:relative;z-index:1;}
+.ts-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--green-900);margin-bottom:8px;}
+.ts-desc{font-size:13px;color:var(--text-muted);line-height:1.5;}
+.ts-time{display:inline-block;font-size:11px;color:var(--green-700);font-weight:600;background:rgba(99,153,34,.15);padding:3px 10px;border-radius:10px;margin-top:8px;}
+
+/* EQUIPE */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:48px;}
+.team-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;}
+.team-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.team-avatar{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:#fff;margin:0 auto 14px;}
+.team-name{font-size:16px;font-weight:600;color:var(--soil);margin-bottom:4px;}
+.team-role{font-size:13px;color:var(--green-700);font-weight:500;margin-bottom:8px;}
+.team-desc{font-size:13px;color:var(--text-muted);line-height:1.5;}
+
+/* CONTACT */
+.contact-bg{background:linear-gradient(160deg,var(--green-900) 0%,var(--soil) 100%);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:56px;}
+.contact-info{color:rgba(255,255,255,.8);}
+.contact-info h3{font-size:22px;color:#fff;margin-bottom:16px;}
+.contact-info p{font-size:15px;line-height:1.7;margin-bottom:24px;}
+.contact-detail{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:14px;color:rgba(255,255,255,.7);}
+.contact-detail-icon{width:36px;height:36px;background:rgba(255,255,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.contact-form{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:32px;}
+.form-group{margin-bottom:18px;}
+.form-group label{display:block;font-size:13px;color:rgba(255,255,255,.7);margin-bottom:6px;font-weight:500;}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:11px 14px;color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;transition:border-color .2s;outline:none;}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,.35);}
+.form-group input:focus,.form-group textarea:focus{border-color:rgba(99,153,34,.6);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-group textarea{resize:vertical;min-height:100px;}
+.btn-submit{width:100%;background:var(--green-600);color:#fff;border:none;padding:14px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s;}
+.btn-submit:hover{background:var(--green-700);}
+.form-success{display:none;text-align:center;padding:24px;color:rgba(255,255,255,.8);}
+.form-success svg{width:48px;height:48px;margin-bottom:12px;}
+
+/* FOOTER */
+footer{background:var(--soil);color:rgba(255,255,255,.5);padding:40px 24px;text-align:center;}
+.footer-inner{max-width:1100px;margin:0 auto;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:8px;}
+.footer-tagline{font-size:13px;margin-bottom:24px;}
+.footer-links{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:24px;}
+.footer-links a{font-size:13px;color:rgba(255,255,255,.5);transition:color .2s;}
+.footer-links a:hover{color:rgba(255,255,255,.9);}
+.footer-copy{font-size:12px;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;margin-top:20px;}
+
+/* CALCULATOR */
+.calc-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:28px;box-shadow:var(--shadow);}
+.slider-group{margin-bottom:20px;}
+.slider-group label{display:flex;justify-content:space-between;font-size:13px;color:var(--text-muted);margin-bottom:6px;}
+.slider-group label strong{color:var(--green-700);font-size:14px;}
+.slider-group input[type=range]{width:100%;accent-color:var(--green-600);cursor:pointer;}
+.calc-results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px;}
+.calc-res-item{background:var(--green-100);border-radius:12px;padding:14px;text-align:center;}
+.calc-res-val{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--green-800);}
+.calc-res-label{font-size:11px;color:var(--green-700);margin-top:3px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:30px;right:30px;background:var(--green-700);color:#fff;padding:14px 22px;border-radius:12px;font-size:14px;font-weight:500;box-shadow:var(--shadow-lg);transform:translateY(100px);opacity:0;transition:all .4s;z-index:999;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero-inner,.about-grid,.feas-grid,.contact-grid{grid-template-columns:1fr;}
+  .hero-card-float{display:none;}
+  .tech-steps::before{display:none;}
+  .nav-links{display:none;}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--cream);padding:20px;border-bottom:1px solid var(--border);gap:16px;}
+  .nav-toggle{display:block;}
+}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8 2 5 6 5 10c0 5 4 8 7 10 3-2 7-5 7-10 0-4-3-8-7-8z"/><line x1="12" y1="12" x2="12" y2="22"/></svg>
+      </div>
+      <div>
+        <div class="nav-brand">TerTia</div>
+        <div class="nav-tagline">Tiaret · Terfez · Innovation</div>
+      </div>
+    </div>
+    <nav class="nav-links" id="nav-links">
+      <a href="#about">À propos</a>
+      <a href="#region">La région</a>
+      <a href="#feasibility">Faisabilité</a>
+      <a href="#technology">Technologie</a>
+      <a href="#team">Équipe</a>
+      <a href="#contact" class="nav-cta">Nous contacter</a>
+    </nav>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Startup en démarrage — Wilaya de Tiaret
+      </div>
+      <h1>La Terfez des <em>Hauts Plateaux</em> algériens</h1>
+      <p class="hero-desc">TerTia valorise les terres dégradées des hauts plateaux de Tiaret par la culture semi-contrôlée de la truffe du désert, en s'appuyant sur le transfert technologique des expériences saoudiennes.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('feasibility').scrollIntoView({behavior:'smooth'})">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Voir l'étude de faisabilité
+        </button>
+        <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Nous rejoindre</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span>5 ha</span><small>Surface cible</small></div>
+        <div class="hero-stat"><span>18,4%</span><small>TRI estimé</small></div>
+        <div class="hero-stat"><span>150 kg</span><small>Rendement/ha An 7</small></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <h3>Indicateurs du projet pilote — 1 ha</h3>
+        <div class="progress-list">
+          <div class="progress-item">
+            <label>Taux de mycorhization cible <span>65%</span></label>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:65%;"></div></div>
+          </div>
+          <div class="progress-item">
+            <label>Avancement protocole saoudien <span>80%</span></label>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:80%;animation-delay:.2s;"></div></div>
+          </div>
+          <div class="progress-item">
+            <label>Viabilité sol Tiaret <span>92%</span></label>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:92%;animation-delay:.4s;"></div></div>
+          </div>
+          <div class="progress-item">
+            <label>Rentabilité An 4 (VAN +) <span>100%</span></label>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:100%;animation-delay:.6s;background:linear-gradient(90deg,var(--teal),var(--green-600));"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card-float">
+        <div class="float-val">2,6 MDa</div>
+        <div class="float-label">CA annuel en An 7</div>
+        <div style="margin-top:6px;font-size:12px;color:var(--teal);font-weight:600;">↑ 5 ha pleine prod.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="fade-up">
+      <span class="section-tag">À propos du projet</span>
+      <h2 class="section-title">Valoriser les hauts plateaux par la mycologie</h2>
+      <p class="section-subtitle">Un projet agro-écologique pionnier qui conjugue patrimoine local, technologie saoudienne et entrepreneuriat académique.</p>
+    </div>
+    <div class="about-grid fade-up">
+      <div class="about-text">
+        <p>La Terfez (<em>Terfezia claveryi</em>, <em>Tirmania pinoyi</em>), truffe du désert récoltée depuis des siècles dans les steppes algériennes, représente une ressource mycologique à fort potentiel économique encore très sous-exploitée.</p>
+        <p>La wilaya de Tiaret dispose d'atouts naturels exceptionnels : climat semi-aride comparable aux zones saoudiennes, sols calcaires adaptés, et présence abondante d'<em>Helianthemum ledifolium</em> — la plante hôte indispensable à la formation des mycorhizes.</p>
+        <p>TerTia s'appuie sur les protocoles développés par King Saud University et les universités espagnoles pour créer la première filière Terfez structurée et certifiée de la wilaya de Tiaret.</p>
+        <div class="about-pills">
+          <span class="pill">Terfezia claveryi</span>
+          <span class="pill">Tirmania pinoyi</span>
+          <span class="pill">Helianthemum ledifolium</span>
+          <span class="pill">Mycorhization contrôlée</span>
+          <span class="pill">ITS séquençage</span>
+          <span class="pill">Certification bio</span>
+        </div>
+      </div>
+      <div class="about-features">
+        <div class="feature-card">
+          <div class="feature-icon fi-green">🌱</div>
+          <h4>Culture semi-contrôlée</h4>
+          <p>Plants mycorhizés en pépinière stérile puis transplantés en plein champ avec irrigation goutte-à-goutte.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-amber">🔬</div>
+          <h4>Validation scientifique</h4>
+          <p>Partenariat INRAA + Université Ibn Khaldoun. Séquençage ITS et microscopie pour certifier les souches.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-teal">🌍</div>
+          <h4>Impact écologique</h4>
+          <p>Réhabilitation de 5 ha de terres dégradées, séquestration carbone, préservation biodiversité steppique.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-green">📈</div>
+          <h4>Rentabilité prouvée</h4>
+          <p>VAN positive dès l'An 4, TRI de 18,4%, chiffre d'affaires de 2,6 MDa à maturité (5 ha, An 7).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGION -->
+<section id="region" class="region-bg">
+  <div class="section-inner">
+    <div class="fade-up">
+      <span class="section-tag">La wilaya de Tiaret</span>
+      <h2 class="section-title">Un territoire d'exception pour la Terfez</h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,.55);">Les hauts plateaux de Tiaret réunissent toutes les conditions agro-écologiques pour une culture rentable.</p>
+    </div>
+    <div class="region-cards fade-up">
+      <div class="region-card">
+        <div class="rc-icon">🏔️</div>
+        <div class="rc-val">1 090 m</div>
+        <div class="rc-label">Altitude moyenne</div>
+        <div class="rc-desc">Températures hivernales proches du gel — conditions idéales pour la fructification de la Terfez.</div>
+      </div>
+      <div class="region-card">
+        <div class="rc-icon">🌧️</div>
+        <div class="rc-val">280–380 mm</div>
+        <div class="rc-label">Précipitations annuelles</div>
+        <div class="rc-desc">Pluies concentrées en automne-hiver, comparables aux zones de production saoudiennes (Al-Qassim).</div>
+      </div>
+      <div class="region-card">
+        <div class="rc-icon">🪨</div>
+        <div class="rc-val">pH 7,5–8,5</div>
+        <div class="rc-label">Sols calcaires</div>
+        <div class="rc-desc">Calcisols et sols brun-steppiques parfaitement adaptés aux associations mycorhiziennes Terfez/Helianthemum.</div>
+      </div>
+      <div class="region-card">
+        <div class="rc-icon">🌿</div>
+        <div class="rc-val">4 espèces</div>
+        <div class="rc-label">Helianthemum indigènes</div>
+        <div class="rc-desc"><em>H. ledifolium, H. hirtum, H. salicifolium, H. virgatum</em> — présence confirmée sur toute la wilaya.</div>
+      </div>
+      <div class="region-card">
+        <div class="rc-icon">📍</div>
+        <div class="rc-val">20 673 km²</div>
+        <div class="rc-label">Superficie totale</div>
+        <div class="rc-desc">730 000 ha de SAU dont 360 000 ha en sec — immense potentiel de développement de la filière.</div>
+      </div>
+      <div class="region-card">
+        <div class="rc-icon">🍄</div>
+        <div class="rc-val">200–800 kg</div>
+        <div class="rc-label">Collecte naturelle/saison</div>
+        <div class="rc-desc">Prix local de 1 500 à 3 500 Da/kg confirmant l'existence d'une demande locale structurée.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAISABILITÉ -->
+<section id="feasibility">
+  <div class="section-inner">
+    <div class="fade-up">
+      <span class="section-tag">Étude de faisabilité</span>
+      <h2 class="section-title">Deux phases de développement</h2>
+      <p class="section-subtitle">Un projet pilote de 1 ha pour valider les protocoles, puis une extension à 5 ha pour atteindre la rentabilité maximale.</p>
+    </div>
+    <div class="feasibility-tabs fade-up">
+      <button class="ftab active" onclick="switchTab('1ha',this)">Phase 1 — 1 hectare</button>
+      <button class="ftab" onclick="switchTab('5ha',this)">Phase 2 — 5 hectares</button>
+      <button class="ftab" onclick="switchTab('sim',this)">Simulateur</button>
+    </div>
+
+    <div id="ftab-1ha" class="ftab-content active fade-up">
+      <div class="feas-grid">
+        <div class="feas-kpis">
+          <div class="feas-kpi"><div class="label">Investissement initial</div><div class="val">2,44 MDa</div><div class="sub">≈ 17 400 €</div></div>
+          <div class="feas-kpi"><div class="label">Valeur Actuelle Nette (VAN)</div><div class="val pos">+486 500 Da</div><div class="sub">Positive ✓ à 7 ans</div></div>
+          <div class="feas-kpi"><div class="label">Taux de Rentabilité Interne</div><div class="val pos">18,4%</div><div class="sub">> taux d'actualisation 10%</div></div>
+          <div class="feas-kpi"><div class="label">Délai de Retour Invest.</div><div class="val">5,2 ans</div><div class="sub">Seuil : 55 kg/ha</div></div>
+          <div class="feas-kpi"><div class="label">Rendement An 4+</div><div class="val pos">80–125 kg/ha</div><div class="sub">Prix moy. : 2 800–3 000 Da</div></div>
+        </div>
+        <div class="chart-container">
+          <h4 style="font-size:15px;margin-bottom:16px;color:var(--soil);">Évolution marge nette — 1 ha (kDa)</h4>
+          <div style="display:flex;gap:14px;margin-bottom:12px;font-size:12px;color:var(--text-muted);">
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#639922;"></span>Revenus</span>
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#E24B4A;"></span>Charges</span>
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:3px;border-radius:1px;background:#1D9E75;"></span>Marge</span>
+          </div>
+          <div style="position:relative;height:280px;"><canvas id="chart1ha" role="img" aria-label="Évolution revenus, charges et marge nette sur 7 ans pour 1 hectare de Terfez">Revenus progressifs de 0 à 480k Da, charges stables à 120-244k Da, marge positive à partir de An4.</canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ftab-5ha" class="ftab-content fade-up">
+      <div class="feas-grid">
+        <div class="feas-kpis">
+          <div class="feas-kpi"><div class="label">Budget total 5 ha</div><div class="val">13,4 MDa</div><div class="sub">≈ 95 500 €</div></div>
+          <div class="feas-kpi"><div class="label">Production totale An 7</div><div class="val pos">750 kg</div><div class="sub">5 ha × 150 kg/ha</div></div>
+          <div class="feas-kpi"><div class="label">Chiffre d'affaires An 7</div><div class="val pos">2,625 MDa</div><div class="sub">prix moy. 3 500 Da/kg</div></div>
+          <div class="feas-kpi"><div class="label">Résultat net An 7</div><div class="val pos">+1,575 MDa</div><div class="sub">marge 60%</div></div>
+          <div class="feas-kpi"><div class="label">Emplois créés</div><div class="val">8–12</div><div class="sub">directs + saisonniers</div></div>
+        </div>
+        <div class="chart-container">
+          <h4 style="font-size:15px;margin-bottom:16px;color:var(--soil);">CA & Résultat net — extension 5 ha (kDa)</h4>
+          <div style="display:flex;gap:14px;margin-bottom:12px;font-size:12px;color:var(--text-muted);">
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#639922;"></span>Chiffre d'affaires</span>
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#1D9E75;"></span>Résultat net</span>
+          </div>
+          <div style="position:relative;height:280px;"><canvas id="chart5ha" role="img" aria-label="Évolution CA et résultat net sur 7 ans pour extension 5 ha">CA passe de 0 en An1 à 2 625 000 Da en An7. Résultat net positif à partir de An5.</canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ftab-sim" class="ftab-content fade-up">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+        <div class="calc-card">
+          <h4 style="font-size:16px;margin-bottom:20px;color:var(--soil);">Paramètres de simulation</h4>
+          <div class="slider-group">
+            <label>Surface (ha) <strong id="sv-surf">1 ha</strong></label>
+            <input type="range" min="0.5" max="5" step="0.5" value="1" oninput="simUpdate()">
+          </div>
+          <div class="slider-group">
+            <label>Prix de vente (Da/kg) <strong id="sv-prix">2 800 Da</strong></label>
+            <input type="range" min="1500" max="5000" step="100" value="2800" oninput="simUpdate()">
+          </div>
+          <div class="slider-group">
+            <label>Rendement moyen (kg/ha) <strong id="sv-rend">100 kg</strong></label>
+            <input type="range" min="30" max="180" step="5" value="100" oninput="simUpdate()">
+          </div>
+          <div class="slider-group">
+            <label>Taux de mycorhization <strong id="sv-myco">65%</strong></label>
+            <input type="range" min="40" max="90" step="5" value="65" oninput="simUpdate()">
+          </div>
+          <div class="calc-results" id="calc-results">
+            <div class="calc-res-item"><div class="calc-res-val" id="sr-prod">—</div><div class="calc-res-label">Production (kg)</div></div>
+            <div class="calc-res-item"><div class="calc-res-val" id="sr-ca">—</div><div class="calc-res-label">CA annuel (Da)</div></div>
+            <div class="calc-res-item"><div class="calc-res-val" id="sr-marge" style="color:var(--green-700);">—</div><div class="calc-res-label">Marge nette est.</div></div>
+          </div>
+        </div>
+        <div class="chart-container">
+          <h4 style="font-size:15px;margin-bottom:16px;color:var(--soil);">Projection simulée sur 7 ans</h4>
+          <div style="position:relative;height:320px;"><canvas id="chartSim" role="img" aria-label="Projection de revenus simulée selon paramètres ajustables">Projection dynamique basée sur les curseurs.</canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGIE -->
+<section id="technology" class="tech-bg">
+  <div class="section-inner">
+    <div class="fade-up" style="text-align:center;max-width:600px;margin:0 auto 0;">
+      <span class="section-tag">Protocole technologique</span>
+      <h2 class="section-title">Du laboratoire au champ</h2>
+      <p class="section-subtitle" style="margin:0 auto;">Transfert du savoir-faire saoudien adapté aux conditions de Tiaret — de la production des spores à la commercialisation.</p>
+    </div>
+    <div class="tech-steps fade-up">
+      <div class="tech-step">
+        <div class="ts-num">1</div>
+        <div class="ts-title">Collecte des souches</div>
+        <div class="ts-desc">Prélèvement de carpophores matures de Terfez locale (Tiaret), identification morphologique et séquençage ITS à l'INRAA.</div>
+        <span class="ts-time">An 1 — Mois 1-3</span>
+      </div>
+      <div class="tech-step">
+        <div class="ts-num">2</div>
+        <div class="ts-title">Production inoculums</div>
+        <div class="ts-desc">Extraction et purification des ascospores (10⁵/mL), conservation à 4°C. Substrat stérile sable/tourbe 3:1 autoclavé.</div>
+        <span class="ts-time">An 1 — Mois 2-4</span>
+      </div>
+      <div class="tech-step">
+        <div class="ts-num">3</div>
+        <div class="ts-title">Mycorhization en pépinière</div>
+        <div class="ts-desc">Semis Helianthemum + inoculation sporulaire. Vérification microscopique à J+60–90. Taux cible : 65%.</div>
+        <span class="ts-time">An 1 — Mois 3-7</span>
+      </div>
+      <div class="tech-step">
+        <div class="ts-num">4</div>
+        <div class="ts-title">Plantation & irrigation</div>
+        <div class="ts-desc">3 000 plants/ha, espacement 1,5×2m, système goutte-à-goutte 4–6 L/plant/semaine. Clôture anti-ovins obligatoire.</div>
+        <span class="ts-time">An 1 — Nov-Déc</span>
+      </div>
+      <div class="tech-step">
+        <div class="ts-num">5</div>
+        <div class="ts-title">Récolte & commercialisation</div>
+        <div class="ts-desc">Première récolte significative An 3 (30–60 kg/ha). Pleine production An 5+ (100–150 kg/ha). Export à partir de l'An 5.</div>
+        <span class="ts-time">An 3–7</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-inner">
+    <div class="fade-up">
+      <span class="section-tag">Notre équipe</span>
+      <h2 class="section-title">Les fondateurs de TerTia</h2>
+      <p class="section-subtitle">Une équipe multidisciplinaire issue de l'Université Ibn Khaldoun de Tiaret, animée par la passion de l'agro-écologie et de l'entrepreneuriat.</p>
+    </div>
+    <div class="team-grid fade-up">
+      <div class="team-card">
+        <div class="team-avatar" style="background:var(--green-700);">DG</div>
+        <div class="team-name">Directeur Général</div>
+        <div class="team-role">Fondateur & CEO</div>
+        <div class="team-desc">Master Agro-écologie, Université Ibn Khaldoun. Spécialiste de la culture de la Terfez et des hauts plateaux algériens.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:var(--teal);">RT</div>
+        <div class="team-name">Responsable Technique</div>
+        <div class="team-role">Ingénieur Mycologie</div>
+        <div class="team-desc">Ingénieur en Biologie Appliquée. Expert en mycorhization contrôlée et protocoles de production de plants.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:var(--amber-400);">AG</div>
+        <div class="team-name">Agronome</div>
+        <div class="team-role">Technicien de terrain</div>
+        <div class="team-desc">Technicien supérieur en agronomie, spécialiste de l'irrigation déficitaire et de la gestion des parcelles steppiques.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:#7F77DD;">RC</div>
+        <div class="team-name">Responsable Commercial</div>
+        <div class="team-role">Marketing & Export</div>
+        <div class="team-desc">Formation commerce international. En charge de la stratégie de commercialisation et des partenariats avec les restaurateurs.</div>
+      </div>
+    </div>
+    <div style="margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;" class="fade-up">
+      <div style="background:var(--green-100);border-radius:14px;padding:20px;">
+        <div style="font-size:13px;font-weight:600;color:var(--green-800);margin-bottom:6px;">🏛️ Incubateur</div>
+        <div style="font-size:14px;color:var(--text);">Université Ibn Khaldoun — Tiaret</div>
+      </div>
+      <div style="background:var(--amber-100);border-radius:14px;padding:20px;">
+        <div style="font-size:13px;font-weight:600;color:var(--amber-700);margin-bottom:6px;">💰 Financement</div>
+        <div style="font-size:14px;color:var(--text);">FNDA · ANDI · ANSEJ · ANGEM</div>
+      </div>
+      <div style="background:var(--teal-light);border-radius:14px;padding:20px;">
+        <div style="font-size:13px;font-weight:600;color:#085041;margin-bottom:6px;">🤝 Partenaires</div>
+        <div style="font-size:14px;color:var(--text);">INRAA · King Saud University · DSA Tiaret</div>
+      </div>
+      <div style="background:var(--green-100);border-radius:14px;padding:20px;">
+        <div style="font-size:13px;font-weight:600;color:var(--green-800);margin-bottom:6px;">📋 Statut juridique</div>
+        <div style="font-size:14px;color:var(--text);">SARL en cours de création — Capital 2 MDa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-bg">
+  <div class="section-inner">
+    <div class="fade-up" style="text-align:center;">
+      <span class="section-tag" style="color:var(--amber-200);">Nous contacter</span>
+      <h2 class="section-title" style="color:#fff;">Rejoignez l'aventure TerTia</h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,.6);margin:0 auto;">Investisseurs, partenaires agricoles, distributeurs ou chercheurs — construisons ensemble la filière Terfez algérienne.</p>
+    </div>
+    <div class="contact-grid fade-up">
+      <div class="contact-info">
+        <h3>Entrons en contact</h3>
+        <p>Vous êtes intéressé(e) par le projet TerTia, souhaitez investir, créer un partenariat, ou vous avez des terres sur les hauts plateaux de Tiaret ? Écrivez-nous.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          Université Ibn Khaldoun, Tiaret 14000, Algérie
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          contact@tertia-tiaret.dz
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 12 19.79 19.79 0 011.61 3.41 2 2 0 013.6 1.21h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 8.91a16 16 0 006.17 6.17l.97-.97a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          +213 (0)46 XX XX XX
+        </div>
+        <div style="margin-top:28px;padding:18px;background:rgba(255,255,255,.07);border-radius:12px;border:1px solid rgba(255,255,255,.1);">
+          <p style="font-size:13px;color:rgba(255,255,255,.6);margin-bottom:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Financement recherché</p>
+          <div style="font-size:26px;font-family:'Playfair Display',serif;font-weight:700;color:#fff;">13,4 MDa</div>
+          <p style="font-size:13px;color:rgba(255,255,255,.5);margin-top:4px;">pour l'extension à 5 ha (FNDA + investisseurs privés)</p>
+        </div>
+      </div>
+      <div class="contact-form">
+        <form id="contact-form" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Prénom & Nom</label><input type="text" placeholder="Votre nom complet" required></div>
+            <div class="form-group"><label>Organisme / Société</label><input type="text" placeholder="Votre organisation"></div>
+          </div>
+          <div class="form-group"><label>Adresse e-mail</label><input type="email" placeholder="votre@email.com" required></div>
+          <div class="form-group">
+            <label>Objet de la demande</label>
+            <select style="width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:11px 14px;color:rgba(255,255,255,.8);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;">
+              <option value="" style="color:#333;">Sélectionnez...</option>
+              <option value="invest" style="color:#333;">Investissement / Partenariat financier</option>
+              <option value="agri" style="color:#333;">Partenariat agricole (terre, coopérative)</option>
+              <option value="distrib" style="color:#333;">Distribution / Commercialisation</option>
+              <option value="recherche" style="color:#333;">Collaboration scientifique</option>
+              <option value="autre" style="color:#333;">Autre</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Message</label><textarea placeholder="Décrivez votre intérêt pour le projet TerTia..." required></textarea></div>
+          <button type="submit" class="btn-submit">Envoyer la demande →</button>
+        </form>
+        <div class="form-success" id="form-success">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#97C459" stroke-width="3" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="20"/><polyline points="16,24 22,30 32,18"/></svg>
+          <p style="font-size:16px;font-weight:600;color:#fff;margin-bottom:8px;">Message envoyé !</p>
+          <p style="font-size:14px;">Nous vous répondrons dans les 48h. Merci de votre intérêt pour TerTia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">TerTia</div>
+    <div class="footer-tagline">Valorisation Agro-écologique des Hauts Plateaux · Wilaya de Tiaret · Algérie</div>
+    <div class="footer-links">
+      <a href="#home">Accueil</a>
+      <a href="#about">À propos</a>
+      <a href="#region">Région</a>
+      <a href="#feasibility">Faisabilité</a>
+      <a href="#technology">Technologie</a>
+      <a href="#team">Équipe</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-copy">
+      © 2025 TerTia — Startup Culture de la Terfez, Wilaya de Tiaret, Algérie · Université Ibn Khaldoun · Tous droits réservés
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">✓ Merci ! Votre message a été envoyé.</div>
+
+<script>
+// NAV TOGGLE
+function toggleNav(){
+  var n=document.getElementById('nav-links');
+  n.classList.toggle('open');
+}
+
+// TABS
+function switchTab(id, btn){
+  document.querySelectorAll('.ftab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('ftab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// FORM
+function submitForm(e){
+  e.preventDefault();
+  document.getElementById('contact-form').style.display='none';
+  document.getElementById('form-success').style.display='block';
+  showToast();
+}
+function showToast(){
+  var t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// FADE UP OBSERVER
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(function(el){obs.observe(el);});
+
+// CHARTS
+var C=Chart;
+var gridColor='rgba(100,100,100,0.08)';
+
+// Chart 1ha
+new C(document.getElementById('chart1ha'),{
+  type:'bar',
+  data:{
+    labels:['An1','An2','An3','An4','An5','An6','An7'],
+    datasets:[
+      {label:'Revenus',data:[0,20,112.5,224,375,480,480],backgroundColor:'rgba(99,153,34,0.5)',borderColor:'#639922',borderWidth:1.5},
+      {label:'Charges',data:[244,120,120,130,140,150,150],backgroundColor:'rgba(226,75,74,0.3)',borderColor:'#E24B4A',borderWidth:1.5},
+      {label:'Marge',data:[-244,-100,-7.5,94,235,330,330],type:'line',borderColor:'#1D9E75',backgroundColor:'transparent',borderWidth:2.5,pointRadius:5,pointBackgroundColor:'#1D9E75',borderDash:[6,3]}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+    scales:{y:{ticks:{callback:function(v){return v+'k';},font:{size:10}},grid:{color:gridColor}},x:{grid:{display:false},ticks:{font:{size:11}}}}}
+});
+
+// Chart 5ha
+new C(document.getElementById('chart5ha'),{
+  type:'bar',
+  data:{
+    labels:['An1','An2','An3','An4','An5','An6','An7'],
+    datasets:[
+      {label:'CA',data:[0,20,112.5,448,1311,2000,2625],backgroundColor:'rgba(99,153,34,0.5)',borderColor:'#639922',borderWidth:1.5},
+      {label:'Résultat',data:[-244,-100,-7.5,-232,461,1000,1575],type:'line',borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,0.05)',borderWidth:2.5,fill:true,pointRadius:5,pointBackgroundColor:'#1D9E75',tension:0.3}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+    scales:{y:{ticks:{callback:function(v){return v+'k';},font:{size:10}},grid:{color:gridColor}},x:{grid:{display:false},ticks:{font:{size:11}}}}}
+});
+
+// SIMULATOR
+var simChart=new C(document.getElementById('chartSim'),{
+  type:'line',
+  data:{labels:['An1','An2','An3','An4','An5','An6','An7'],
+    datasets:[
+      {label:'CA',data:[0,0,0,0,0,0,0],borderColor:'#639922',backgroundColor:'rgba(99,153,34,0.08)',borderWidth:2.5,fill:true,tension:0.4,pointRadius:4,pointBackgroundColor:'#639922'},
+      {label:'Marge',data:[0,0,0,0,0,0,0],borderColor:'#1D9E75',backgroundColor:'transparent',borderWidth:2,borderDash:[5,3],pointRadius:3}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+    scales:{y:{ticks:{callback:function(v){return Math.round(v/1000)+'k';},font:{size:10}},grid:{color:gridColor}},x:{grid:{display:false},ticks:{font:{size:11}}}}}
+});
+
+function fmt(n){return Math.round(n).toLocaleString('fr-DZ');}
+
+function simUpdate(){
+  var sliders=document.querySelectorAll('#ftab-sim input[type=range]');
+  var surf=parseFloat(sliders[0].value);
+  var prix=parseInt(sliders[1].value);
+  var rend=parseInt(sliders[2].value);
+  var myco=parseInt(sliders[3].value);
+  document.getElementById('sv-surf').textContent=surf+' ha';
+  document.getElementById('sv-prix').textContent=fmt(prix)+' Da';
+  document.getElementById('sv-rend').textContent=rend+' kg';
+  document.getElementById('sv-myco').textContent=myco+'%';
+  var effRend=Math.round(rend*(myco/100)*1.05);
+  var prod=Math.round(effRend*surf);
+  var ca=prod*prix;
+  var charges=Math.round(surf*(45000+80000+55000));
+  var marge=ca-charges;
+  document.getElementById('sr-prod').textContent=fmt(prod)+' kg';
+  document.getElementById('sr-ca').textContent=fmt(ca)+' Da';
+  var el=document.getElementById('sr-marge');
+  el.textContent=(marge>=0?'+':'')+fmt(marge)+' Da';
+  el.style.color=marge>=0?'#3B6D11':'#c0392b';
+  var growth=[0,0.05,0.2,0.45,0.72,0.92,1];
+  var cas=growth.map(function(g){return Math.round(ca*g);});
+  var marges=growth.map(function(g,i){return Math.round(ca*g - charges*(0.5+i*0.1));});
+  simChart.data.datasets[0].data=cas;
+  simChart.data.datasets[1].data=marges;
+  simChart.update();
+}
+simUpdate();
+</script>
+</body>
+</html>
